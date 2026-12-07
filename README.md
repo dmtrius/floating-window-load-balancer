@@ -61,7 +61,7 @@ Requirements: JDK 17+ and Maven 3.9+.
 ```bash
 mvn test
 mvn package
-java -cp target/classes com.example.loadbalancer.Demo
+java -cp target/classes pl.dmt.loadbalancer.Demo
 ```
 
 The demo sends 150 concurrent requests to three simulated backends:
@@ -139,7 +139,7 @@ LoadBalancer loadBalancer = new LoadBalancer(backends, candidates -> candidates.
 ## Project layout
 
 ```text
-src/main/java/com/example/loadbalancer/
+src/main/java/pl/dmt/loadbalancer/
   Backend.java                 backend identity, weight, window, in-flight count
   FloatingWindow.java          ring of time buckets and snapshot aggregation
   WindowSnapshot.java          immutable per-window aggregate
@@ -150,7 +150,7 @@ src/main/java/com/example/loadbalancer/
   NoAvailableBackendException.java
   Demo.java                    runnable simulation
 
-src/test/java/com/example/loadbalancer/
+src/test/java/pl/dmt/loadbalancer/
   FloatingWindowTest.java      boundary, expiry, validation
   FloatingWindowStrategyTest.java  scoring, weights, tie-breaking
   LoadBalancerTest.java        lifecycle, concurrency, leases
